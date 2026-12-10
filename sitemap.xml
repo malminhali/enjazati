@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://enjazati.sa/</loc></url>
   <url><loc>https://enjazati.sa/en/</loc></url>
+  <url><loc>https://enjazati.sa/about/</loc></url>
+  <url><loc>https://enjazati.sa/en/about/</loc></url>
   <url><loc>https://enjazati.sa/blog/</loc></url>
   <url><loc>https://enjazati.sa/en/blog/</loc></url>
   <url><loc>https://enjazati.sa/blog/annual-confirmation/</loc></url>
@@ -18,6 +20,8 @@
   <url><loc>https://enjazati.sa/en/blog/vat-inclusive-price/</loc></url>
   <url><loc>https://enjazati.sa/blog/verify-property-ad/</loc></url>
   <url><loc>https://enjazati.sa/en/blog/verify-property-ad/</loc></url>
+  <url><loc>https://enjazati.sa/branches/</loc></url>
+  <url><loc>https://enjazati.sa/en/branches/</loc></url>
   <url><loc>https://enjazati.sa/branches/1/</loc></url>
   <url><loc>https://enjazati.sa/en/branches/1/</loc></url>
   <url><loc>https://enjazati.sa/branches/2/</loc></url>
@@ -32,6 +36,8 @@
   <url><loc>https://enjazati.sa/en/business/employee-transfer/</loc></url>
   <url><loc>https://enjazati.sa/business/health-certificate/</loc></url>
   <url><loc>https://enjazati.sa/en/business/health-certificate/</loc></url>
+  <url><loc>https://enjazati.sa/contact/</loc></url>
+  <url><loc>https://enjazati.sa/en/contact/</loc></url>
   <url><loc>https://enjazati.sa/individuals/</loc></url>
   <url><loc>https://enjazati.sa/en/individuals/</loc></url>
   <url><loc>https://enjazati.sa/real-estate/</loc></url>
@@ -64,8 +70,4 @@
   <url><loc>https://enjazati.sa/en/tools/saudi-employee-share-calculator/</loc></url>
   <url><loc>https://enjazati.sa/tools/vat-calculator/</loc></url>
   <url><loc>https://enjazati.sa/en/tools/vat-calculator/</loc></url>
-  <url><loc>https://enjazati.sa/branches/</loc></url>
-  <url><loc>https://enjazati.sa/en/branches/</loc></url>
-  <url><loc>https://enjazati.sa/contact/</loc></url>
-  <url><loc>https://enjazati.sa/en/contact/</loc></url>
 </urlset>

@@ -13,6 +13,17 @@
   const empty = document.getElementById('empty');
   const error = document.getElementById('catalogue-error');
   const initial = panel.dataset.catalogue;
+  const servicePages = {
+    'SVC-076': '/business/annual-confirmation/',
+    'SVC-086': '/business/annual-confirmation/',
+    'SVC-090': '/business/employee-transfer/',
+    'SVC-135': '/business/health-certificate/',
+  };
+  const residencyAliases = {
+    'SVC-016': ['iqama', 'iqama renewal', 'renew iqama', 'family iqama', 'dependent iqama'],
+    'SVC-140': ['iqama', 'issue iqama', 'iqama issuance', 'new iqama'],
+    'SVC-141': ['iqama', 'iqama renewal', 'renew iqama', 'employee iqama renewal'],
+  };
   const tr = (ar, en) => document.documentElement.lang === 'ar' ? ar : en;
   const languagePath = (path) => tr(path, '/en' + path);
   const normalize = (value) => String(value ?? '').normalize('NFKC').toLowerCase()
@@ -99,7 +110,7 @@
     if (keywords.includes(search)) return 6;
     if (ar.includes(search) || en.includes(search)) return 5;
     if (platformName.includes(search)) return 4;
-    const text = ar + ' ' + en + ' ' + keywords + ' ' + platformName + ' ' + topicName;
+    const text = [ar, en, ...aliases, keywords, platformName, topicName].join(' ');
     return search.split(' ').every((word) => text.includes(word)) ? 2 : 0;
   }
 
@@ -120,10 +131,12 @@
     title.textContent = tr(item.ar, item.en);
     const links = document.createElement('div');
     links.className = 'resultlinks';
+    const service = servicePages[item.id];
+    if (service) links.append(anchor(tr('مساعدة إنجازاتي', 'Get help from Enjazati'), languagePath(service), 'ask'));
     links.append(anchor(tr('المصدر الرسمي', 'Official source'), item.url, 'textlink'));
     if (item.guide) links.append(anchor(tr('اقرأ الدليل', 'Read the guide'), languagePath(item.guide), 'textlink'));
     if (item.tool) links.append(anchor(tr('حاسبة مرتبطة', 'Related calculator'), languagePath(item.tool), 'textlink'));
-    if (item.cat !== 'real-estate' && !item.officialOnly) {
+    if (!service && item.cat !== 'real-estate' && !item.officialOnly) {
       const message = tr('السلام عليكم، أرغب بالاستفسار عن إمكانية المساعدة في: ', 'Hello, can you assist with: ')
         + tr(item.ar, item.en);
       links.append(anchor(tr('استفسر عن إمكانية المساعدة', 'Ask if we can assist'),
@@ -213,7 +226,7 @@
           search: {
             ar: normalize(item.ar),
             en: normalize(item.en),
-            aliases: (item.aliases || []).map(normalize),
+            aliases: [...(item.aliases || []), ...(residencyAliases[item.id] || [])].map(normalize),
             keywords: normalize(item.keywords),
             platformName: normalize(item.platform + ' ' + item.platformEn),
             topicName: normalize((topicNames[topic] || []).join(' ')),

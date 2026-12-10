@@ -229,7 +229,10 @@ function initCalculator(form) {
       if (item.count) term.append(' (' + integer.format(item.count) + ')');
       const valueText = document.createElement('bdi');
       if (item.value === null) valueText.textContent = text(messages.undefined);
-      else if (item.type === 'money') valueText.textContent = money.format(item.value / 100);
+      else if (item.type === 'money') {
+        const formatted = money.format(item.value / 100);
+        valueText.textContent = en ? formatted : formatted.replace('SAR', 'ر.س');
+      }
       else if (item.type === 'percent') valueText.textContent = percent.format(item.value / 100);
       else valueText.textContent = integer.format(item.value);
       value.append(valueText);

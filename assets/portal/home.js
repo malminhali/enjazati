@@ -1,1 +1,21 @@
-(()=>{'use strict';const form=document.getElementById('home-search'),q=document.getElementById('home-q');if(!form||!q)return;q.disabled=false;form.querySelector('button[type=submit]').disabled=false;const setPlaceholder=()=>{q.placeholder=document.documentElement.lang==='en'?'Work permit, commercial licence, Qiwa…':'نقل كفالة، رخصة محل، قوى…'};setPlaceholder();document.getElementById('lang').addEventListener('click',setPlaceholder);form.addEventListener('submit',e=>{e.preventDefault();location.href=form.getAttribute('action')+'#q='+encodeURIComponent(q.value.trim())});const photo=document.querySelector('.hero-photo'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let pending=false;function update(){pending=false;if(photo){if(!reduce.matches&&innerWidth>760)photo.style.setProperty('--photo-shift',Math.min(scrollY*.04,12)+'px');else photo.style.removeProperty('--photo-shift')}}addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update()})();
+(() => {
+  'use strict';
+
+  const form = document.getElementById('home-search');
+  const query = document.getElementById('home-q');
+
+  function setPlaceholder() {
+    query.placeholder = document.documentElement.lang === 'en'
+      ? 'Iqama renewal, employee transfer, shop licence…'
+      : 'تجديد إقامة، نقل كفالة، رخصة محل…';
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const value = query.value.trim();
+    location.assign(form.action + (value ? '#q=' + encodeURIComponent(value) : ''));
+  });
+
+  setPlaceholder();
+  document.addEventListener('portal-languagechange', setPlaceholder);
+})();
