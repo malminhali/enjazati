@@ -1,21 +1,10 @@
 (() => {
-  'use strict';
-
   const form = document.getElementById('home-search');
-  const query = document.getElementById('home-q');
-
-  function setPlaceholder() {
-    query.placeholder = document.documentElement.lang === 'en'
-      ? 'Iqama renewal, employee transfer, shop licence…'
-      : 'تجديد إقامة، نقل كفالة، رخصة محل…';
-  }
-
-  form.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', event => {
+    const query = document.getElementById('home-q').value.trim();
+    if (!query) return;
     event.preventDefault();
-    const value = query.value.trim();
-    location.assign(form.action + (value ? '#q=' + encodeURIComponent(value) : ''));
+    // Fragment queries stay out of hosting access logs.
+    location.assign(form.action + '#q=' + encodeURIComponent(query));
   });
-
-  setPlaceholder();
-  document.addEventListener('portal-languagechange', setPlaceholder);
 })();

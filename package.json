@@ -1,0 +1,1 @@
+{"name":"enjazati-site-checks","private":true,"scripts":{"test":"node tests/calculators.cjs","test:browser":"node tests/browser.cjs"},"devDependencies":{"@axe-core/playwright":"4.14.1","@sparticuz/chromium":"158.0.1","playwright":"1.61.1"}}

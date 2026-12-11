@@ -1,0 +1,794 @@
+{
+  "/": {
+    "key": "home",
+    "title": [
+      "مجموعة إنجازاتي | للأفراد والأعمال والعقار",
+      "Enjazati Group | Personal, Business & Real Estate Services"
+    ],
+    "description": [
+      "مجموعة إنجازاتي: نسهّل معاملات الأفراد وإجراءات المنشآت والاستفسارات العقارية. ابحث عن خدمتك وتواصل معنا من أي مكان، أو زر فروعنا في الأحساء.",
+      "Enjazati Group helps with personal applications, business administration and real estate enquiries. Find your service, contact our team online or visit our Al-Ahsa branches."
+    ],
+    "scripts": [
+      "home.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/about/": {
+    "key": "about",
+    "title": [
+      "من نحن",
+      "About Enjazati"
+    ],
+    "description": [
+      "تعرّف على مجموعة إنجازاتي: مساندة الأفراد والمنشآت والخدمات العقارية، بتواصل رقمي وفروع في الأحساء.",
+      "Meet Enjazati Group: support for individuals, businesses and property enquiries, online and at our Al-Ahsa branches."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/blog/": {
+    "key": "blog",
+    "title": [
+      "الأدلة",
+      "Practical guides"
+    ],
+    "description": [
+      "مقالات عن الإجراءات والخدمات الإلكترونية في السعودية",
+      "Guides to Qiwa, Balady, commercial registration, VAT and real estate, with official sources."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/blog/annual-confirmation/": {
+    "key": "blog__annual-confirmation",
+    "title": [
+      "التأكيد السنوي للسجل التجاري: ما المقصود به؟",
+      "Guide to annual commercial registration confirmation"
+    ],
+    "description": [
+      "إذا كنت تبحث عن تجديد السجل التجاري، فقد تجد أن الخدمة الحالية تسمى التأكيد السنوي للبيانات.",
+      "Understand annual confirmation for Saudi sole proprietorships and companies, and find the relevant official service."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/blog/employee-transfer/": {
+    "key": "blog__employee-transfer",
+    "title": [
+      "ما المقصود بنقل كفالة موظف في قوى؟",
+      "How does employee transfer work in Qiwa?"
+    ],
+    "description": [
+      "إذا كنت تبحث عن نقل كفالة عامل لدى منشأة، فابدأ بخدمة نقل الموظفين في قوى. يعتمد المسار على نوع العامل والمنشأة وحالة الطلب.",
+      "Identify the right employee transfer route and track the request in Qiwa."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/blog/health-certificate/": {
+    "key": "blog__health-certificate",
+    "title": [
+      "كيف أبدأ إصدار الشهادة الصحية في بلدي؟",
+      "How do I start a Balady health certificate application?"
+    ],
+    "description": [
+      "ابدأ بخدمة إصدار الشهادة الصحية في بلدي. اتبع حالة الطلب لمعرفة موعد الفحص الطبي وما إذا كان التثقيف الصحي مطلوبًا.",
+      "Start a health certificate request in Balady and follow the required medical examination and education steps."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/blog/real-estate-transaction-tax/": {
+    "key": "blog__real-estate-transaction-tax",
+    "title": [
+      "ضريبة التصرفات العقارية: متى تستخدم حاسبة 5٪؟",
+      "Real estate transaction tax: when does the 5% calculation apply?"
+    ],
+    "description": [
+      "تطبق النسبة الأساسية على التصرف الخاضع للضريبة. تحقق من خضوع معاملتك والقيمة التي ستحتسب عليها الضريبة قبل استخدام الحاسبة.",
+      "The standard rate applies to taxable transactions. Check the tax treatment and taxable value before using the calculator."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/blog/municipal-licence/": {
+    "key": "blog__municipal-licence",
+    "title": [
+      "قبل إصدار رخصة محل: ماذا تتحقق منه؟",
+      "Before applying for a shop licence"
+    ],
+    "description": [
+      "قد تختلف الاشتراطات البلدية حسب النشاط والموقع. راجع اشتراطات نشاطك قبل تقديم الطلب.",
+      "Check Saudi municipal requirements for your business activity and location before applying through Balady."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/blog/vat-inclusive-price/": {
+    "key": "blog__vat-inclusive-price",
+    "title": [
+      "كيف أستخرج ضريبة 15٪ من سعر شامل؟",
+      "How do I extract 15% VAT from an inclusive price?"
+    ],
+    "description": [
+      "للسعر الشامل الخاضع للنسبة الأساسية في السعودية، اقسم الإجمالي على 1.15 ثم اطرح الناتج من الإجمالي لمعرفة الضريبة.",
+      "Learn how to calculate Saudi standard-rate VAT when prices include or exclude tax."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/blog/verify-property-ad/": {
+    "key": "blog__verify-property-ad",
+    "title": [
+      "كيف أتحقق من ترخيص إعلان عقاري؟",
+      "How do I verify a real estate advertisement licence?"
+    ],
+    "description": [
+      "خذ رقم ترخيص الإعلان من الإعلان نفسه وابحث عنه عبر استعلامات الهيئة العامة للعقار. قارن بيانات السجل المعروض مع الإعلان قبل المتابعة.",
+      "Find the official REGA lookup and check a Saudi real estate advertisement or FAL licence."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/branches/": {
+    "key": "branches",
+    "title": [
+      "فروعنا",
+      "Our branches"
+    ],
+    "description": [
+      "فروع إنجازاتي في الأحساء",
+      "Find Enjazati locations and contact details in Al-Ahsa."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/branches/1/": {
+    "key": "branches__1",
+    "title": [
+      "إنجازاتي 1",
+      "Enjazati 1"
+    ],
+    "description": [
+      "قبل زيارتك لفرعنا بجانب مستشفى الملك فهد، اتصل واذكر المعاملة اللي تحتاجها. نوضح لك المتطلبات حتى تجي مستعد.",
+      "Business and electronic service enquiries in Al-Hofuf, near King Fahd Hospital."
+    ],
+    "scripts": [],
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://enjazati.sa/branches/1/#office",
+        "url": "https://enjazati.sa/branches/1/",
+        "name": "إنجازاتي 1",
+        "telephone": "+966560262818",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "الهفوف",
+          "addressCountry": "SA"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Sunday",
+              "https://schema.org/Monday",
+              "https://schema.org/Tuesday",
+              "https://schema.org/Wednesday",
+              "https://schema.org/Thursday"
+            ],
+            "opens": "07:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Friday"
+            ],
+            "opens": "15:00",
+            "closes": "23:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Saturday"
+            ],
+            "opens": "09:00",
+            "closes": "23:00"
+          }
+        ]
+      }
+    ],
+    "index": true
+  },
+  "/branches/2/": {
+    "key": "branches__2",
+    "title": [
+      "إنجازاتي 2",
+      "Enjazati 2"
+    ],
+    "description": [
+      "نخدم الأفراد وأصحاب المنشآت في السلمانية الثالثة. عندك طلب إلكتروني أو معاملة تبي تتابعها؟ اتصل بالفرع واسأل عن خطوتك القادمة.",
+      "Business and electronic service enquiries in Al-Hofuf, Al Sulaimaniyah 3rd."
+    ],
+    "scripts": [],
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://enjazati.sa/branches/2/#office",
+        "url": "https://enjazati.sa/branches/2/",
+        "name": "إنجازاتي 2",
+        "telephone": "+966593054414",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "الهفوف",
+          "addressCountry": "SA"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Sunday",
+              "https://schema.org/Monday",
+              "https://schema.org/Tuesday",
+              "https://schema.org/Wednesday",
+              "https://schema.org/Thursday"
+            ],
+            "opens": "07:00",
+            "closes": "00:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Friday"
+            ],
+            "opens": "15:00",
+            "closes": "23:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Saturday"
+            ],
+            "opens": "09:00",
+            "closes": "23:00"
+          }
+        ]
+      }
+    ],
+    "index": true
+  },
+  "/branches/real-estate/": {
+    "key": "branches__real-estate",
+    "title": [
+      "إنجازاتي العقارية",
+      "Enjazati Real Estate branch"
+    ],
+    "description": [
+      "عقارك.. اهتمامنا. سواء عندك عقار أو تبحث عن عقار في الأحساء، تواصل معنا ووضّح احتياجك قبل زيارة المكتب.",
+      "Contact Enjazati Real Estate in Al-Hofuf."
+    ],
+    "scripts": [],
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://enjazati.sa/branches/real-estate/#office",
+        "url": "https://enjazati.sa/branches/real-estate/",
+        "name": "إنجازاتي العقارية",
+        "telephone": "+966593223458",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "الهفوف",
+          "addressCountry": "SA"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Sunday",
+              "https://schema.org/Monday",
+              "https://schema.org/Tuesday",
+              "https://schema.org/Wednesday",
+              "https://schema.org/Thursday"
+            ],
+            "opens": "10:00",
+            "closes": "13:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Sunday",
+              "https://schema.org/Monday",
+              "https://schema.org/Tuesday",
+              "https://schema.org/Wednesday",
+              "https://schema.org/Thursday"
+            ],
+            "opens": "15:30",
+            "closes": "22:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Friday"
+            ],
+            "opens": "15:00",
+            "closes": "23:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Saturday"
+            ],
+            "opens": "09:00",
+            "closes": "23:00"
+          }
+        ]
+      }
+    ],
+    "index": true
+  },
+  "/contact/": {
+    "key": "contact",
+    "title": [
+      "تواصل معنا",
+      "Contact Enjazati"
+    ],
+    "description": [
+      "أرقام التواصل مع مجموعة إنجازاتي",
+      "Find the correct Enjazati branch phone, WhatsApp and management contacts."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/privacy/": {
+    "key": "privacy",
+    "title": [
+      "الخصوصية",
+      "Privacy"
+    ],
+    "description": [
+      "معلومات عن استخدام الموقع وروابط التواصل",
+      "How Enjazati handles website search, calculator inputs and contact links."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": false
+  },
+  "/properties/": {
+    "key": "properties",
+    "title": [
+      "العروض العقارية",
+      "Property listings"
+    ],
+    "description": [
+      "العروض العقارية المعتمدة في الأحساء",
+      "Browse approved Enjazati real estate listings as they become available."
+    ],
+    "scripts": [
+      "properties.js"
+    ],
+    "schemas": [],
+    "index": false
+  },
+  "/real-estate/": {
+    "key": "real-estate",
+    "title": [
+      "إنجازاتي العقارية",
+      "Enjazati Real Estate"
+    ],
+    "description": [
+      "إنجازاتي العقارية: تواصل بشأن البحث عن عقار والتسويق العقاري وإدارة الأملاك. فرع متخصص ضمن مجموعة إنجازاتي في الأحساء.",
+      "Enjazati Real Estate: discuss property searches, marketing and management with our dedicated Al-Ahsa branch."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/services/": {
+    "key": "services",
+    "title": [
+      "دليل الخدمات",
+      "Service catalogue"
+    ],
+    "description": [
+      "ابحث عن الإجراءات الرسمية للأفراد والمنشآت",
+      "Search official Saudi procedures by everyday terms, category, topic or platform."
+    ],
+    "scripts": [
+      "catalogue.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/individuals/": {
+    "key": "individuals",
+    "title": [
+      "الخدمات الإلكترونية",
+      "Electronic services"
+    ],
+    "description": [
+      "خدمات إلكترونية للأفراد والعائلات، من تجهيز الطلب إلى متابعة المعاملة.",
+      "Electronic services for individuals and families, from preparing applications to following up."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/business/": {
+    "key": "business",
+    "title": [
+      "خدمات الأعمال",
+      "Business services"
+    ],
+    "description": [
+      "ندعم منشأتك في التأسيس وإجراءات الموظفين والرخص ومتابعة المنصات.",
+      "Support for setting up your business, handling employee paperwork, obtaining licences and managing online requests."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/vat-calculator/": {
+    "key": "tools__vat-calculator",
+    "title": [
+      "حاسبة ضريبة القيمة المضافة",
+      "VAT calculator"
+    ],
+    "description": [
+      "أضف ضريبة 15٪ أو استخرجها من سعر شامل.",
+      "Add 15% VAT or extract it from an inclusive price."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/discount-calculator/": {
+    "key": "tools__discount-calculator",
+    "title": [
+      "حاسبة الخصم",
+      "Discount calculator"
+    ],
+    "description": [
+      "اعرف مبلغ الخصم والسعر النهائي.",
+      "Compare the discount amount and final price."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/profit-margin-calculator/": {
+    "key": "tools__profit-margin-calculator",
+    "title": [
+      "حاسبة هامش الربح",
+      "Profit margin calculator"
+    ],
+    "description": [
+      "احسب الربح أو الخسارة وقارن النسبتين.",
+      "Calculate profit or loss and compare both percentages."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/monthly-budget-calculator/": {
+    "key": "tools__monthly-budget-calculator",
+    "title": [
+      "حاسبة الميزانية الشهرية",
+      "Monthly budget calculator"
+    ],
+    "description": [
+      "اعرف المبلغ المتبقي بعد التزاماتك الشهرية.",
+      "See what remains after your monthly commitments."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/rental-yield-calculator/": {
+    "key": "tools__rental-yield-calculator",
+    "title": [
+      "حاسبة العائد الإيجاري",
+      "Rental yield calculator"
+    ],
+    "description": [
+      "قارن العائد الإجمالي والعائد بعد المصروفات السنوية.",
+      "Compare gross yield and yield after annual operating costs."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/price-per-square-metre/": {
+    "key": "tools__price-per-square-metre",
+    "title": [
+      "حاسبة سعر المتر المربع",
+      "Price per square metre calculator"
+    ],
+    "description": [
+      "قارن أسعار العقارات باستخدام نفس نوع المساحة.",
+      "Compare property prices using the same definition of area."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/rent-instalment-calculator/": {
+    "key": "tools__rent-instalment-calculator",
+    "title": [
+      "حاسبة دفعات الإيجار",
+      "Rent instalment calculator"
+    ],
+    "description": [
+      "وزّع مبلغ الإيجار على عدد الدفعات.",
+      "Divide total rent into instalments."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/real-estate-transaction-tax-calculator/": {
+    "key": "tools__real-estate-transaction-tax-calculator",
+    "title": [
+      "حاسبة ضريبة التصرفات العقارية",
+      "Real estate transaction tax calculator"
+    ],
+    "description": [
+      "قدّر الضريبة عند معرفة القيمة الخاضعة وتأكدك من خضوع التصرف.",
+      "Estimate the tax when the taxable value and treatment are known."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/saudi-employee-share-calculator/": {
+    "key": "tools__saudi-employee-share-calculator",
+    "title": [
+      "حاسبة نسبة الموظفين السعوديين",
+      "Saudi employee share calculator"
+    ],
+    "description": [
+      "احسب نسبة السعوديين من العدد الفعلي لموظفي المنشأة.",
+      "Calculate the Saudi share of your actual workforce headcount."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/overtime-calculator/": {
+    "key": "tools__overtime-calculator",
+    "title": [
+      "حاسبة العمل الإضافي",
+      "Overtime pay calculator"
+    ],
+    "description": [
+      "قدّر المقابل النقدي لساعات العمل الإضافية في السعودية.",
+      "Estimate Saudi overtime pay for hours already classified as overtime."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/end-of-service-calculator/": {
+    "key": "tools__end-of-service-calculator",
+    "title": [
+      "حاسبة مكافأة نهاية الخدمة",
+      "End-of-service award calculator"
+    ],
+    "description": [
+      "قدّر مكافأة نهاية الخدمة للمدة المكتملة بالسنوات والأشهر.",
+      "Estimate your award using completed years and months of service."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/date-difference-calculator/": {
+    "key": "tools__date-difference-calculator",
+    "title": [
+      "حاسبة المدة بين تاريخين",
+      "Date difference calculator"
+    ],
+    "description": [
+      "اعرف فرق الأيام أو احسب يومي البداية والنهاية ضمن المدة.",
+      "Find elapsed days or include both endpoints."
+    ],
+    "scripts": [
+      "calculators.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/tools/": {
+    "key": "tools",
+    "title": [
+      "الأدوات والحاسبات",
+      "Tools & calculators"
+    ],
+    "description": [
+      "حاسبات مجانية للعمل والمال والعقارات. اختر الأداة المناسبة وابدأ مباشرة.",
+      "Free calculators for work, money, property and dates. Choose a tool to get started."
+    ],
+    "scripts": [
+      "tool-links.js"
+    ],
+    "schemas": [],
+    "index": true
+  },
+  "/business/employee-transfer/": {
+    "key": "business__employee-transfer",
+    "title": [
+      "نقل خدمات الموظفين عبر قوى",
+      "Qiwa employee transfer"
+    ],
+    "description": [
+      "مساندة المنشآت في تجهيز طلبات نقل خدمات الموظفين ومتابعتها عبر قوى.",
+      "Help for establishments preparing and tracking employee transfer requests in Qiwa."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/business/health-certificate/": {
+    "key": "business__health-certificate",
+    "title": [
+      "الشهادة الصحية عبر بلدي",
+      "Balady health certificate"
+    ],
+    "description": [
+      "مساندة منشآت الغذاء والصحة العامة في تقديم طلبات الشهادات الصحية ومتابعتها.",
+      "Help for food and public health establishments applying for employee health certificates."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/business/annual-confirmation/": {
+    "key": "business__annual-confirmation",
+    "title": [
+      "التأكيد السنوي للسجل التجاري",
+      "Annual commercial registration confirmation"
+    ],
+    "description": [
+      "راجع بيانات سجلك وجهّز التأكيد السنوي بحسب نوع المنشأة.",
+      "Review your registration information and prepare annual confirmation for your business type."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/services/iqama-renewal/": {
+    "key": "services__iqama-renewal",
+    "title": [
+      "تجديد الإقامة",
+      "Iqama renewal"
+    ],
+    "description": [
+      "يختلف مسار تجديد الإقامة بحسب صاحب الحساب ونوع العلاقة: موظف لدى منشأة، أو أحد أفراد الأسرة، أو عامل منزلي. نساعدك في تحديد المسار المناسب وتجهيز الطلب ومتابعته.",
+      "The renewal route depends on whether the resident is an employee, a family member or a domestic worker. We help identify the relevant route, prepare the request and follow its status."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/services/start-business/": {
+    "key": "services__start-business",
+    "title": [
+      "فتح مؤسسة وسجل تجاري",
+      "Starting a business"
+    ],
+    "description": [
+      "ناوي تفتح مؤسسة؟ نساعدك في ترتيب البداية: تحديد الإجراء المناسب، تجهيز بيانات طلب السجل التجاري، وفهم الفرق بين السجل والتراخيص المرتبطة بالنشاط.",
+      "Planning a sole proprietorship? We help organise the start: identify the relevant procedure, prepare registration information and distinguish commercial registration from activity-specific licences."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/services/municipal-licence/": {
+    "key": "services__municipal-licence",
+    "title": [
+      "رخصة محل ورخص الأنشطة التجارية",
+      "Shop and activity licences"
+    ],
+    "description": [
+      "إصدار رخصة محل أو تجديدها يبدأ بمعرفة متطلبات النشاط والموقع. نساعدك في مراجعة المسار على بلدي وتجهيز الطلب ومتابعة الملاحظات.",
+      "Issuing or renewing a shop licence starts with the requirements for your activity and premises. We help review the Balady route, prepare the request and follow up on feedback."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/services/employee-registration/": {
+    "key": "services__employee-registration",
+    "title": [
+      "تسجيل موظف في التأمينات",
+      "Registering an employee with GOSI"
+    ],
+    "description": [
+      "نساعد أصحاب المنشآت في تجهيز إجراءات تسجيل المشتركين في التأمينات الاجتماعية ومتابعة حالة الطلب. تسجيل المشترك وتوثيق عقد العمل إجراءان مختلفان.",
+      "We help employers prepare contributor registration in GOSI and follow the request status. Contributor registration and employment contract documentation are separate procedures."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/services/work-permit/": {
+    "key": "services__work-permit",
+    "title": [
+      "إصدار وتجديد رخص العمل",
+      "Work permit applications and renewals"
+    ],
+    "description": [
+      "نساعد منشأتك في تجهيز طلبات إصدار رخص العمل وتجديدها عبر قوى، ومتابعة الطلبات التي تحتاج استكمالًا.",
+      "We help your establishment prepare work permit applications and renewals in Qiwa, including requests that need additional information."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/services/wage-protection/": {
+    "key": "services__wage-protection",
+    "title": [
+      "حماية الأجور ورفع ملفات مدد",
+      "Wage protection and Mudad files"
+    ],
+    "description": [
+      "نساعد منشأتك في ترتيب ملفات حماية الأجور ومتابعة الرفع والملاحظات عبر مدد، بناءً على بيانات الأجور الفعلية التي توفرها المنشأة.",
+      "We help organise wage protection files and follow submissions and notes in Mudad, using the actual payroll information supplied by your establishment."
+    ],
+    "scripts": [],
+    "schemas": [],
+    "index": true
+  },
+  "/404/": {
+    "key": "404",
+    "title": [
+      "الصفحة غير موجودة",
+      "Page not found"
+    ],
+    "description": [
+      "ارجع للرئيسية أو ابحث عن الخدمة التي تحتاجها.",
+      "Return home or find the service you need."
+    ],
+    "index": false,
+    "schemas": [],
+    "scripts": []
+  }
+}

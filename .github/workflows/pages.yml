@@ -1,19 +1,15 @@
-name: Deploy Enjazati site to GitHub Pages
-
+name: Validate and deploy Enjazati website
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
-
 jobs:
   deploy:
     environment:
@@ -21,27 +17,34 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          enablement: true
-
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
         with:
-          path: .
+          node-version: '22'
+      - name: Install build dependency
+        run: python -m pip install -r requirements-build.txt
+      - name: Build both languages
+        run: python scripts/build-site.py
+      - name: Verify pages and calculations
+        run: |
+          python tests/static.py
+          node tests/calculators.cjs
+      - name: Prepare production files
+        run: |
+          python scripts/build-site.py --output _site
+          python -c 'import json,os; from pathlib import Path; Path("_site/deployment.json").write_text(json.dumps({"revision":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"]}))'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-
       - name: Allow artifact registration
         run: sleep 15
-
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-
-# refresh-pages-url

@@ -30,6 +30,21 @@
     .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const stopWords = new Set(['ابي','ابغي','ابغى','اريد','احتاج','كيف','ممكن','عندي','لو','سمحت','اقدر','the','a','an','i','want','need','to','how','can','my','please']);
+  const wordForms = {اجدد:'تجديد',جدد:'تجديد',افتح:'فتح',اسجل:'تسجيل',اضيف:'اضافه',انقل:'نقل',اقامتي:'اقامه',الاقامه:'اقامه',موسسه:'مؤسسة'};
+  const meaningful = value => normalize(value).split(' ').filter(word => !stopWords.has(word)).map(word => normalize(wordForms[word] || word)).join(' ');
+  function nearWord(a,b) {
+    if (a === b) return true;
+    if (Math.min(a.length,b.length) < 5 || Math.abs(a.length-b.length) > 1) return false;
+    let edits=0,x=0,y=0;
+    while(x<a.length && y<b.length) {
+      if(a[x]===b[y]) {x++;y++;continue;}
+      if(++edits>1) return false;
+      if(a.length>=b.length)x++;
+      if(b.length>=a.length)y++;
+    }
+    return edits+(x<a.length?1:0)+(y<b.length?1:0)<=1;
+  }
   const topicNames = {
     residency: ['الجوازات والإقامة', 'Passports and residency'],
     vehicles: ['المرور والمركبات', 'Traffic and vehicles'],
@@ -103,15 +118,19 @@
   }
 
   function score(item, search) {
-    if (!search) return 1;
+    if (!search) return item.page ? 5 : 1;
     const { ar, en, aliases, keywords, platformName, topicName } = item.search;
     if (search === ar || search === en) return 10;
-    if (aliases.includes(search)) return 9;
+    if (aliases.includes(search) || aliases.map(meaningful).includes(search)) return 9;
     if (keywords.includes(search)) return 6;
     if (ar.includes(search) || en.includes(search)) return 5;
     if (platformName.includes(search)) return 4;
     const text = [ar, en, ...aliases, keywords, platformName, topicName].join(' ');
-    return search.split(' ').every((word) => text.includes(word)) ? 2 : 0;
+    const words=search.split(' ');
+    if(words.every(word => text.includes(word))) return 2;
+    // Bounded one-character tolerance; never treat fuzzy matches as exact.
+    const candidates=text.split(' ');
+    return words.every(word => candidates.some(candidate => nearWord(word,candidate))) ? 1 : 0;
   }
 
   function anchor(label, href, className) {
@@ -131,7 +150,7 @@
     title.textContent = tr(item.ar, item.en);
     const links = document.createElement('div');
     links.className = 'resultlinks';
-    const service = servicePages[item.id];
+    const service = item.page || servicePages[item.id];
     if (service) links.append(anchor(tr('مساعدة إنجازاتي', 'Get help from Enjazati'), languagePath(service), 'ask'));
     links.append(anchor(tr('المصدر الرسمي', 'Official source'), item.url, 'textlink'));
     if (item.guide) links.append(anchor(tr('اقرأ الدليل', 'Read the guide'), languagePath(item.guide), 'textlink'));
@@ -152,7 +171,7 @@
       error.hidden = state !== 'error';
       return;
     }
-    const search = normalize(query.value);
+    const search = meaningful(query.value);
     const matches = items.filter((item) => (category.value === 'all' || item.cat === category.value)
       && (topic.value === 'all' || item.topic === topic.value)
       && (platform.value === 'all' || item.platform === platform.value))
@@ -163,6 +182,10 @@
     results.replaceChildren(...matches.slice(0, limit).map(({ item }) => card(item)));
     more.hidden = matches.length <= limit;
     empty.hidden = matches.length > 0;
+    const fallback=document.getElementById('static-services');
+    if(fallback) fallback.hidden=matches.length>0;
+    const emptyLink=document.getElementById('empty-link');
+    if(emptyLink) emptyLink.href='https://wa.me/966560262818?text='+encodeURIComponent(tr('السلام عليكم، أحتاج مساعدة في: ','Hello, I need help with: ')+query.value.trim());
   }
 
   function reset() {
@@ -181,8 +204,12 @@
   document.getElementById('search-form').addEventListener('submit', (event) => {
     event.preventDefault();
     reset();
+    history.replaceState(null,'',location.pathname+(query.value?'#q='+encodeURIComponent(query.value):''));
   });
-  query.addEventListener('input', reset);
+  let searchTimer;
+  query.addEventListener('input', () => {clearTimeout(searchTimer); searchTimer=setTimeout(reset,120);});
+  document.querySelectorAll('[data-query]').forEach(button => button.addEventListener('click', () => {query.value=tr(button.dataset.query,button.dataset.queryEn);reset();query.focus();}));
+  document.getElementById('clear-search')?.addEventListener('click', () => {query.value='';category.value='all';topic.value='all';platform.value='all';configure();query.focus();});
   category.addEventListener('change', configure);
   topic.addEventListener('change', configure);
   platform.addEventListener('change', reset);
