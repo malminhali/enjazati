@@ -98,8 +98,8 @@ def build(dest):
    alternates=''.join(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{path}">' for code,path in [('ar-SA',route),('en-SA','/en'+route),('x-default',route)])
    styles='/assets/portal/site.css';version=hashlib.sha256((ROOT/styles[1:]).read_bytes()).hexdigest()[:10]
    page_styles=''
-   if route=='/':
-    home_css='assets/portal/home.css'
+   if route in ['/', '/individuals/']:
+    home_css='assets/portal/home.css' if route=='/' else 'assets/portal/individuals.css'
     home_version=hashlib.sha256((ROOT/home_css).read_bytes()).hexdigest()[:10]
     page_styles=f'<link rel="stylesheet" href="/{home_css}?v={home_version}">'
    js=''.join(f'<script src="/assets/portal/{n}?v={hashlib.sha256((ROOT/"assets/portal"/n).read_bytes()).hexdigest()[:10]}" defer></script>' for n in ['site.js']+page.get('scripts',[]))
