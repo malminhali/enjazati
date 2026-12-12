@@ -97,10 +97,15 @@ def build(dest):
    description=page['description'][i];index=page.get('index',True)
    alternates=''.join(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{path}">' for code,path in [('ar-SA',route),('en-SA','/en'+route),('x-default',route)])
    styles='/assets/portal/site.css';version=hashlib.sha256((ROOT/styles[1:]).read_bytes()).hexdigest()[:10]
+   page_styles=''
+   if route=='/':
+    home_css='assets/portal/home.css'
+    home_version=hashlib.sha256((ROOT/home_css).read_bytes()).hexdigest()[:10]
+    page_styles=f'<link rel="stylesheet" href="/{home_css}?v={home_version}">'
    js=''.join(f'<script src="/assets/portal/{n}?v={hashlib.sha256((ROOT/"assets/portal"/n).read_bytes()).hexdigest()[:10]}" defer></script>' for n in ['site.js']+page.get('scripts',[]))
    body=localize(source,i,page['title'][i])
    template=(ROOT/'templates/base.html').read_text()
-   values={'lang':lang,'dir':'ltr' if i else 'rtl','title':esc(title),'description':esc(description),'canonical':ORIGIN+local,'robots':'index,follow' if index else 'noindex,follow','locale':'en_SA' if i else 'ar_SA','alternate_locale':'ar_SA' if i else 'en_SA','alternates':alternates,'font':'inter-latin' if i else 'enj-arabic-v2','version':version,'schemas':schemas(route,i,page),'header':header(route,i),'main':body,'footer':footer(i),'scripts':js,'page_class':('estate-page' if 'real-estate' in route else '')}
+   values={'lang':lang,'dir':'ltr' if i else 'rtl','title':esc(title),'description':esc(description),'canonical':ORIGIN+local,'robots':'index,follow' if index else 'noindex,follow','locale':'en_SA' if i else 'ar_SA','alternate_locale':'ar_SA' if i else 'en_SA','alternates':alternates,'font':'inter-latin' if i else 'enj-arabic-v2','version':version,'page_styles':page_styles,'schemas':schemas(route,i,page),'header':header(route,i),'main':body,'footer':footer(i),'scripts':js,'page_class':('estate-page' if 'real-estate' in route else '')}
    for key,val in values.items():template=template.replace('{{'+key+'}}',val)
    p=dest/local.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text("\n".join(line.rstrip() for line in template.splitlines())+"\n")
  urls=[]
