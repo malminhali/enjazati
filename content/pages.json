@@ -232,6 +232,7 @@
         "url": "https://enjazati.sa/branches/2/",
         "name": "إنجازاتي 2",
         "telephone": "+966593054414",
+        "hasMap": "https://share.google/4Qm9zraTlz3TzvM7I",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "الهفوف",
