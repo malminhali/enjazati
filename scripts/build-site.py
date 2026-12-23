@@ -107,6 +107,7 @@ def build(dest):
    template=(ROOT/'templates/base.html').read_text()
    values={'lang':lang,'dir':'ltr' if i else 'rtl','title':esc(title),'description':esc(description),'canonical':ORIGIN+local,'robots':'index,follow' if index else 'noindex,follow','locale':'en_SA' if i else 'ar_SA','alternate_locale':'ar_SA' if i else 'en_SA','alternates':alternates,'font':'inter-latin' if i else 'enj-arabic-v2','version':version,'page_styles':page_styles,'schemas':schemas(route,i,page),'header':header(route,i),'main':body,'footer':footer(i),'scripts':js,'page_class':('estate-page' if 'real-estate' in route else '')}
    for key,val in values.items():template=template.replace('{{'+key+'}}',val)
+   if route=='/':template=template.replace('<head>','<head>\n<meta name="domain-verification" content="2b02f9e23731a0443098587d357c2336376cb03bfa19fcff8e3007a37a3d1b1a">',1)
    p=dest/local.strip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text("\n".join(line.rstrip() for line in template.splitlines())+"\n")
  urls=[]
  for route,page in sorted(PAGES.items()):
