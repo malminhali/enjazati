@@ -118,7 +118,7 @@ def build(dest):
  shutil.copy(dest/'404/index.html',dest/'404.html')
  if dest!=ROOT:
   for folder in ['assets']:shutil.copytree(ROOT/folder,dest/folder,dirs_exist_ok=True)
-  for name in ['CNAME','robots.txt','google8e68141ccb2d62d2.html','social-preview.jpg','favicon.ico','favicon.svg','apple-touch-icon.png','favicon-48x48.png','favicon-96x96.png','favicon-192x192.png','favicon-512x512.png']:
+  for name in ['CNAME','robots.txt','google8e68141ccb2d62d2.html','2b02f9e23731a0443098587d357c2336376cb03bfa19fcff8e3007a37a3d1b1a.txt','social-preview.jpg','favicon.ico','favicon.svg','apple-touch-icon.png','favicon-48x48.png','favicon-96x96.png','favicon-192x192.png','favicon-512x512.png']:
    shutil.copy(ROOT/name,dest/name)
   (dest/'preview-v2').mkdir(exist_ok=True);shutil.copy(ROOT/'preview-v2/index.html',dest/'preview-v2/index.html')
  print(f'Built {len(PAGES)*2} pages in {dest}')
